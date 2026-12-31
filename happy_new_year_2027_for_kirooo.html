@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 · For Kirooo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Refined Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        velvet: '#110910',
+                        burgundy: '#28101a',
+                        wine: '#3a1726',
+                        champagne: '#F4E4C8',
+                        gold: '#D5B06B',
+                        blush: '#E8C1BA',
+                        parchment: '#FAF3E8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial dark midnight-burgundy atmosphere */
+        body {
+            background: radial-gradient(ellipse at top center, #26101a 0%, #140a12 52%, #0c060b 100%);
+            color: #F6EFE6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Full-screen subtle starry sky & floating lanterns canvas */
+        #sky-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            cursor: pointer;
+        }
+
+        /* Subtle grain texture for tactile warmth */
+        .bg-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: radial-gradient(rgba(244, 228, 200, 0.8) 0.5px, transparent 0.5px);
+            background-size: 3px 3px;
+        }
+
+        /* Champagne gold heading shimmer */
+        .text-champagne-gradient {
+            background: linear-gradient(125deg, #FAF0DC 0%, #E8C1BA 35%, #D5B06B 70%, #FAF0DC 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: softShimmer 10s ease-in-out infinite;
+        }
+
+        @keyframes softShimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        /* Refined glass cards */
+        .editorial-card {
+            background: rgba(28, 14, 22, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 228, 200, 0.14);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Keepsake cream-tinted letter paper */
+        .keepsake-paper {
+            background: linear-gradient(165deg, rgba(250, 243, 232, 0.96) 0%, rgba(242, 230, 214, 0.94) 100%);
+            color: #2A1B20;
+            border: 1px solid rgba(213, 176, 107, 0.45);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 0 0 8px rgba(213, 176, 107, 0.08);
+        }
+
+        /* Soft champagne primary button */
+        .btn-champagne {
+            background: linear-gradient(135deg, #D5B06B 0%, #F4E4C8 55%, #E8C1BA 100%);
+            color: #1A0D13;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 28px rgba(213, 176, 107, 0.22);
+        }
+        .btn-champagne:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(244, 228, 200, 0.34);
+        }
+        .btn-champagne:active {
+            transform: translateY(0);
+        }
+
+        /* 3D Flip Card Mechanics */
+        .flip-scene {
+            perspective: 1100px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-scene.is-flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #110910; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(213, 176, 107, 0.32);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(213, 176, 107, 0.55);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush/30 selection:text-champagne">
+
+    <!-- Subtle Starry Sky & Floating Golden Lanterns Canvas -->
+    <canvas id="sky-canvas" aria-label="Starry night sky. Tap anywhere to release soft golden sparkles."></canvas>
+    <div class="bg-grain"></div>
+
+    <!-- Gentle Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-md"></div>
+
+    <!-- Minimal Floating Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-4 pointer-events-none">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <!-- Monogram -->
+            <a href="#hero" class="pointer-events-auto editorial-card rounded-full px-4 py-2 flex items-center gap-2 text-xs sm:text-sm text-champagne tracking-[0.18em] uppercase hover:border-champagne/35 transition">
+                <span class="font-serif italic normal-case tracking-normal text-base text-blush">D &amp; K</span>
+                <span class="text-champagne/40">·</span>
+                <span>2027</span>
+            </a>
+
+            <!-- Desktop Section Links -->
+            <nav class="hidden md:flex pointer-events-auto editorial-card rounded-full px-2 py-1.5 items-center gap-1 text-xs tracking-wide text-champagne/80">
+                <a href="#letter" class="px-4 py-1.5 rounded-full hover:bg-white/5 hover:text-champagne transition">The Letter</a>
+                <a href="#keepsake" class="px-4 py-1.5 rounded-full hover:bg-white/5 hover:text-champagne transition">Reasons &amp; Cards</a>
+                <a href="#wish-jar" class="px-4 py-1.5 rounded-full hover:bg-white/5 hover:text-champagne transition">Wish Jar</a>
+            </nav>
+
+            <!-- Ambient Music-Box Chime Toggle -->
+            <button id="audio-toggle" type="button" class="pointer-events-auto editorial-card rounded-full px-4 py-2 flex items-center gap-2 text-xs sm:text-sm text-champagne/90 hover:border-champagne/40 transition cursor-pointer" title="Toggle soft music-box melody">
+                <svg id="icon-sound-off" class="w-4 h-4 text-champagne/55" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+                <svg id="icon-sound-on" class="w-4 h-4 text-gold hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                </svg>
+                <span id="audio-label" class="hidden sm:inline">Play Cinema</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pointer-events-none">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-20 text-center">
+            <div class="max-w-3xl mx-auto w-full">
+                <!-- Eyebrow -->
+                <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-blush/90 mb-5">
+                    New Year 2027 &nbsp;·&nbsp; For My Love
+                </p>
+
+                <!-- Headline -->
+                <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-tight leading-[1.1] mb-6">
+                    <span class="block text-champagne/95">Happy New Year,</span>
+                    <span class="block italic text-champagne-gradient mt-1">Kirooo</span>
+                </h1>
+
+                <!-- Heartfelt Opening Line -->
+                <p class="font-editorial text-xl sm:text-2xl text-champagne/80 max-w-xl mx-auto leading-relaxed mb-10">
+                    2026 tested us in more ways than we expected, yet we walked through every heavy day side by side. Tonight, we step into a calmer, brighter 2027 together.
+                </p>
+
+                <!-- Live Countdown Grid -->
+                <div id="countdown-wrapper" class="pointer-events-auto grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto mb-10">
+                    <div class="editorial-card rounded-2xl py-4 px-3 flex flex-col items-center">
+                        <span id="cd-days" class="font-serif text-3xl sm:text-4xl text-champagne tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne/55 mt-1">Days</span>
+                    </div>
+                    <div class="editorial-card rounded-2xl py-4 px-3 flex flex-col items-center">
+                        <span id="cd-hours" class="font-serif text-3xl sm:text-4xl text-champagne tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne/55 mt-1">Hours</span>
+                    </div>
+                    <div class="editorial-card rounded-2xl py-4 px-3 flex flex-col items-center">
+                        <span id="cd-minutes" class="font-serif text-3xl sm:text-4xl text-champagne tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne/55 mt-1">Minutes</span>
+                    </div>
+                    <div class="editorial-card rounded-2xl py-4 px-3 flex flex-col items-center border-gold/30">
+                        <span id="cd-seconds" class="font-serif text-3xl sm:text-4xl text-blush tabular-nums">00</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-champagne/55 mt-1">Seconds</span>
+                    </div>
+                </div>
+
+                <!-- Midnight Celebration Banner (Automatically shown once 2027 starts) -->
+                <div id="celebration-banner" class="hidden pointer-events-auto editorial-card rounded-3xl px-6 py-8 max-w-xl mx-auto mb-10 border-gold/40">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-gold mb-2">It is finally here</p>
+                    <h2 class="font-serif italic text-3xl sm:text-4xl text-champagne-gradient mb-2">Welcome to 2027, Kirooo</h2>
+                    <p class="font-editorial text-lg sm:text-xl text-champagne/85">May this year bring us peace, answered duas, and the beginning of our forever together.</p>
+                </div>
+
+                <!-- Hero Actions -->
+                <div class="pointer-events-auto flex flex-wrap items-center justify-center gap-4">
+                    <button id="light-wish-btn" type="button" class="btn-champagne rounded-full px-7 py-3 text-sm font-medium tracking-wide cursor-pointer">
+                        Light a Wish
+                    </button>
+                    <a href="#letter" class="editorial-card rounded-full px-7 py-3 text-sm text-champagne/90 hover:border-champagne/40 transition">
+                        Read Your Letter
+                    </a>
+                </div>
+
+                <p class="text-[11px] tracking-wide text-champagne/40 mt-7">
+                    Tip: tap anywhere on the night sky for soft golden sparkles
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. LOVE LETTER & GRATITUDE SECTION -->
+        <section id="letter" class="py-20 sm:py-28 px-5 sm:px-8">
+            <div class="max-w-3xl mx-auto pointer-events-auto">
+                <div class="text-center mb-10">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-blush/85 mb-2">From the Heart</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-champagne font-medium">Thank You for 2026</h2>
+                </div>
+
+                <!-- Keepsake Letter Card -->
+                <article class="keepsake-paper rounded-3xl p-8 sm:p-12 md:p-14 relative">
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#7A5B5F] pb-6 mb-7 border-b border-[#D5B06B]/30">
+                        <span>New Year's Keepsake</span>
+                        <span>31 Dec 2026 &nbsp;&rarr;&nbsp; 01 Jan 2027</span>
+                    </div>
+
+                    <div class="font-editorial text-xl sm:text-[1.35rem] leading-[1.85] text-[#2F1E23] space-y-5">
+                        <p class="font-serif italic text-2xl sm:text-3xl text-[#4A1E2C] mb-2">My dearest Kirooo,</p>
+
+                        <p>
+                            Looking back at 2026, I won't pretend it was an easy year. It was stressful, exhausting at times, and full of moments that tested our patience and peace of mind. There were heavy days when things felt uncertain and overwhelming.
+                        </p>
+
+                        <p>
+                            What stayed constant through all of it was us. Thank you for holding on, for listening when I had too much on my mind, for being gentle on the hard days, and for choosing to stand right beside me instead of stepping away. You turned a difficult year into one I am still deeply grateful for, simply because I spent it with you.
+                        </p>
+
+                        <!-- Highlighted Dua Block -->
+                        <blockquote class="my-8 pl-5 sm:pl-6 border-l-2 border-[#B88C43] py-1 italic text-[#3F1925] text-[1.35rem] sm:text-2xl leading-relaxed">
+                            “May Allah make us a couple who can survive any storm and problem, protect our bond, and let us marry soon. Everything will be alright for us in 2027, InshaAllah.”
+                        </blockquote>
+
+                        <p>
+                            I believe with my whole heart that calmer days are already on their way to us. Whatever this new year brings, I want to face it the same way we faced the last one—together, praying for each other, laughing whenever we can, and building toward the day we finally start our life as one.
+                        </p>
+
+                        <div class="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-[#D5B06B]/30">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.22em] text-[#7A5B5F] mb-1">Always yours,</p>
+                                <p class="font-serif italic text-3xl text-[#4A1E2C]">Dawood</p>
+                            </div>
+                            <p class="text-xs tracking-[0.18em] uppercase text-[#8A6A6E]">
+                                Ameen, InshaAllah
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE FLIP CARDS ("2026 -> 2027 WITH YOU") -->
+        <section id="keepsake" class="py-20 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-5xl mx-auto pointer-events-auto">
+                <div class="text-center mb-12">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-blush/85 mb-2">Tap to Reveal</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-champagne font-medium">2026 &rarr; 2027 With You</h2>
+                    <p class="text-sm text-champagne/65 max-w-md mx-auto mt-3 font-light">
+                        A few small reminders and promises tucked into cards. Click any card to flip it over.
+                    </p>
+                </div>
+
+                <div id="flip-deck" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 1 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: For the Hard Days">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">01</span>
+                                <h3 class="font-serif text-2xl text-champagne">For the Hard Days</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    Even when 2026 felt heavy, knowing I had you in my corner made everything lighter. Thank you for never letting go.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: For Every Laugh">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">02</span>
+                                <h3 class="font-serif text-2xl text-champagne">For Every Laugh</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    Somehow you still made me smile in the middle of stressful weeks. Your laugh is genuinely my favorite sound.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: My Dua For Us">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">03</span>
+                                <h3 class="font-serif text-2xl text-champagne">My Dua For Us</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    May Allah protect us from every hardship, soften every obstacle ahead, and keep our hearts kind and patient with each other.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: Coming Soon: Our Wedding">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">04</span>
+                                <h3 class="font-serif text-2xl text-champagne">Our Nikkah</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    Counting down the days until all this waiting turns into a quiet, happy home of our own. Soon, InshaAllah.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: Things Will Be Alright">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">05</span>
+                                <h3 class="font-serif text-2xl text-champagne">Things Will Be Alright</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    2027 is bringing ease after hardship. We don't have to figure everything out tonight—we just stay side by side.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="flip-scene h-56 cursor-pointer" role="button" tabindex="0" aria-label="Flip card: Always On Your Team">
+                        <div class="flip-inner">
+                            <div class="flip-face editorial-card p-6 flex flex-col items-center justify-center text-center hover:border-gold/40 transition">
+                                <span class="text-[10px] uppercase tracking-[0.26em] text-gold/80 mb-3">06</span>
+                                <h3 class="font-serif text-2xl text-champagne">Always Your Team</h3>
+                                <span class="text-[11px] text-champagne/45 mt-4 tracking-wider uppercase">Tap to read</span>
+                            </div>
+                            <div class="flip-face flip-back keepsake-paper p-6 flex flex-col items-center justify-center text-center">
+                                <p class="font-editorial text-xl leading-relaxed text-[#2F1E23]">
+                                    You never have to carry anything alone. In every season of life, I am rooting for you and standing right beside you.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. OUR 2027 WISH JAR & PROMISES -->
+        <section id="wish-jar" class="py-20 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-4xl mx-auto pointer-events-auto">
+                <div class="text-center mb-10">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-blush/85 mb-2">Little Promises</p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-champagne font-medium">Our 2027 Wish Jar</h2>
+                    <p class="text-sm text-champagne/65 max-w-md mx-auto mt-3 font-light">
+                        Tap a folded promise to redeem it anytime, or drop your own wish for us into the jar below.
+                    </p>
+                </div>
+
+                <!-- Interactive Promise Coupons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10" id="coupon-grid">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Add Her Own Wish (localStorage) -->
+                <div class="editorial-card rounded-3xl p-6 sm:p-8">
+                    <h3 class="font-serif text-xl sm:text-2xl text-champagne mb-1">Add Your Own Wish for 2027</h3>
+                    <p class="text-xs text-champagne/55 mb-5">Saved right here in your browser for whenever you come back to read this.</p>
+
+                    <form id="wish-form" class="flex flex-col sm:flex-row gap-3 mb-5">
+                        <input
+                            type="text"
+                            id="wish-input"
+                            placeholder="Write a wish, place to visit, or dua for us..."
+                            required
+                            class="flex-1 rounded-xl bg-black/30 border border-champagne/15 px-4 py-3 text-sm text-champagne placeholder-champagne/40 focus:outline-none focus:border-gold/60 transition"
+                        >
+                        <button type="submit" class="btn-champagne rounded-xl px-6 py-3 text-sm font-medium shrink-0 cursor-pointer">
+                            Drop in Jar
+                        </button>
+                    </form>
+
+                    <ul id="wish-list" class="space-y-2.5"></ul>
+                    <p id="wish-empty" class="hidden text-center text-xs text-champagne/45 py-4 italic">
+                        The jar is waiting for your first wish, Kirooo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PLAYFUL QUESTION SECTION -->
+        <section class="py-16 sm:py-24 px-5 sm:px-8">
+            <div class="max-w-2xl mx-auto pointer-events-auto">
+                <div class="editorial-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-gold/85 mb-3">One Important Question</p>
+                    <h2 class="font-serif italic text-2xl sm:text-4xl text-champagne leading-snug mb-8">
+                        Are we going to survive everything &amp; marry soon?
+                    </h2>
+
+                    <div id="question-buttons" class="flex flex-wrap items-center justify-center gap-4 min-h-[56px] relative">
+                        <button id="yes-btn" type="button" class="btn-champagne rounded-full px-8 py-3 text-sm font-medium cursor-pointer">
+                            Yes, InshaAllah
+                        </button>
+                        <button id="maybe-btn" type="button" class="editorial-card rounded-full px-7 py-3 text-sm text-champagne/75 hover:text-champagne transition cursor-pointer">
+                            Maybe
+                        </button>
+                    </div>
+
+                    <p id="question-answer" class="hidden font-editorial text-xl sm:text-2xl text-blush mt-6 leading-relaxed">
+                        100% Yes, InshaAllah. Always you and me, Kirooo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="relative z-10 pointer-events-auto border-t border-champagne/10 py-10 px-5 text-center">
+            <p class="font-serif italic text-xl text-champagne/90 mb-1">With love, Dawood</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-champagne/45">Made for Kirooo &nbsp;·&nbsp; New Year 2027</p>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         SCRIPT: Lanterns & Sparkles, Countdown, Music Box, Flip Cards & Wish Jar
+    =========================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* -----------------------------------------
+               1. GENTLE TOAST HELPER (No alert())
+            ------------------------------------------ */
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'editorial-card border-gold/40 text-champagne text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl transition-all duration-300 transform translate-y-3 opacity-0 text-center';
+                toast.textContent = message;
+                container.appendChild(toast);
+
+                requestAnimationFrame(() => {
+                    toast.classList.remove('translate-y-3', 'opacity-0');
+                });
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-2', 'opacity-0');
+                    setTimeout(() => toast.remove(), 320);
+                }, 3000);
+            }
+
+            /* -----------------------------------------
+               2. SOFT MUSIC-BOX / CHIME SYNTH (Web Audio API)
+            ------------------------------------------ */
+            let audioEnabled = false;
+            let audioCtx = null;
+            let melodyTimer = null;
+            let noteIndex = 0;
+
+            // Gentle, warm music-box arpeggio in D major / B minor feel
+            const melodyNotes = [
+                587.33, 659.25, 739.99, 880.00,
+                739.99, 659.25, 587.33, 493.88,
+                440.00, 587.33, 659.25, 739.99,
+                659.25, 587.33, 493.88, 587.33
+            ];
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playChime(freq, volume = 0.035, duration = 2.4) {
+                if (!audioEnabled || !audioCtx) return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const overtone = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    overtone.type = 'triangle';
+                    overtone.frequency.setValueAtTime(freq * 2, now);
+
+                    const overtoneGain = audioCtx.createGain();
+                    overtoneGain.gain.setValueAtTime(0.08, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                    osc.connect(gain);
+                    overtone.connect(overtoneGain);
+                    overtoneGain.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    overtone.start(now);
+                    osc.stop(now + duration);
+                    overtone.stop(now + duration);
+                } catch (e) {
+                    // Safely ignore blocked audio contexts
+                }
+            }
+
+            function startMelody() {
+                if (melodyTimer) clearInterval(melodyTimer);
+                playChime(melodyNotes[noteIndex % melodyNotes.length]);
+                noteIndex++;
+                melodyTimer = setInterval(() => {
+                    if (!audioEnabled) return;
+                    playChime(melodyNotes[noteIndex % melodyNotes.length], 0.028, 2.8);
+                    noteIndex++;
+                }, 1350);
+            }
+
+            function stopMelody() {
+                if (melodyTimer) {
+                    clearInterval(melodyTimer);
+                    melodyTimer = null;
+                }
+            }
+
+            const audioBtn = document.getElementById('audio-toggle');
+            const iconOff = document.getElementById('icon-sound-off');
+            const iconOn = document.getElementById('icon-sound-on');
+            const audioLabel = document.getElementById('audio-label');
+
+            audioBtn.addEventListener('click', () => {
+                audioEnabled = !audioEnabled;
+                if (audioEnabled) {
+                    initAudio();
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+                    audioLabel.textContent = 'Chimes On';
+                    startMelody();
+                    showToast('Soft chimes are now playing.');
+                } else {
+                    stopMelody();
+                    iconOff.classList.remove('hidden');
+                    iconOn.classList.add('hidden');
+                    audioLabel.textContent = 'Play Chimes';
+                }
+            });
+
+            /* -----------------------------------------
+               3. STARRY SKY, FLOATING LANTERNS & SOFT SPARKLES CANVAS
+            ------------------------------------------ */
+            const canvas = document.getElementById('sky-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+
+            const stars = [];
+            const lanterns = [];
+            const sparkles = [];
+
+            const sparkleColors = ['#F4E4C8', '#D5B06B', '#E8C1BA', '#FAF0DC'];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initStars();
+                initLanterns();
+            }
+
+            function initStars() {
+                stars.length = 0;
+                const count = Math.min(130, Math.floor((width * height) / 11000));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 1.2 + 0.25,
+                        alpha: Math.random() * 0.7 + 0.15,
+                        speed: Math.random() * 0.008 + 0.003,
+                        dir: Math.random() > 0.5 ? 1 : -1
+                    });
+                }
+            }
+
+            function createLantern(startY) {
+                return {
+                    x: Math.random() * width,
+                    y: startY !== undefined ? startY : height + 40 + Math.random() * 60,
+                    w: 10 + Math.random() * 10,
+                    h: 14 + Math.random() * 12,
+                    speedY: 0.22 + Math.random() * 0.35,
+                    swayOffset: Math.random() * Math.PI * 2,
+                    swaySpeed: 0.008 + Math.random() * 0.008,
+                    swayAmp: 0.2 + Math.random() * 0.35,
+                    alpha: 0.35 + Math.random() * 0.35
+                };
+            }
+
+            function initLanterns() {
+                lanterns.length = 0;
+                const count = width < 640 ? 9 : 14;
+                for (let i = 0; i < count; i++) {
+                    lanterns.push(createLantern(Math.random() * height));
+                }
+            }
+
+            function burstSparkles(x, y, count = 26) {
+                if (audioEnabled) {
+                    const freq = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
+                    playChime(freq, 0.024, 1.8);
+                }
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 2.8 + 0.6;
+                    sparkles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 0.5,
+                        r: Math.random() * 2 + 0.8,
+                        alpha: 1,
+                        decay: Math.random() * 0.015 + 0.012,
+                        color: sparkleColors[Math.floor(Math.random() * sparkleColors.length)]
+                    });
+                }
+            }
+
+            canvas.addEventListener('pointerdown', (e) => {
+                if (audioEnabled) initAudio();
+                burstSparkles(e.clientX, e.clientY, 24);
+            });
+
+            document.getElementById('light-wish-btn').addEventListener('click', () => {
+                if (audioEnabled) initAudio();
+                lanterns.push(createLantern(height + 15));
+                burstSparkles(width * 0.5, height * 0.38, 40);
+                setTimeout(() => burstSparkles(width * 0.32, height * 0.3, 28), 220);
+                setTimeout(() => burstSparkles(width * 0.68, height * 0.32, 28), 420);
+                showToast('A wish lantern was released for us, InshaAllah.');
+            });
+
+            function drawLantern(l) {
+                ctx.save();
+                ctx.translate(l.x, l.y);
+
+                // Warm radial halo
+                const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, l.h * 2.4);
+                glow.addColorStop(0, `rgba(244, 210, 148, ${l.alpha * 0.5})`);
+                glow.addColorStop(0.5, `rgba(213, 176, 107, ${l.alpha * 0.16})`);
+                glow.addColorStop(1, 'rgba(213, 176, 107, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, 0, l.h * 2.4, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Soft lantern body
+                ctx.fillStyle = `rgba(248, 224, 178, ${l.alpha * 0.85})`;
+                ctx.beginPath();
+                ctx.roundRect(-l.w / 2, -l.h / 2, l.w, l.h, 4);
+                ctx.fill();
+
+                // Inner warm flame dot
+                ctx.fillStyle = `rgba(255, 250, 232, ${l.alpha})`;
+                ctx.beginPath();
+                ctx.arc(0, l.h * 0.15, l.w * 0.16, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Twinkling stars
+                for (let s of stars) {
+                    s.alpha += s.speed * s.dir;
+                    if (s.alpha >= 0.88) { s.alpha = 0.88; s.dir = -1; }
+                    if (s.alpha <= 0.12) { s.alpha = 0.12; s.dir = 1; }
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(244, 228, 200, ${s.alpha})`;
+                    ctx.fill();
+                }
+
+                // Floating golden lanterns
+                for (let i = 0; i < lanterns.length; i++) {
+                    const l = lanterns[i];
+                    l.y -= l.speedY;
+                    l.swayOffset += l.swaySpeed;
+                    l.x += Math.sin(l.swayOffset) * l.swayAmp;
+                    drawLantern(l);
+
+                    if (l.y < -60) {
+                        lanterns[i] = createLantern();
+                    }
+                }
+
+                // Soft champagne sparkles
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const p = sparkles[i];
+                    p.vx *= 0.97;
+                    p.vy *= 0.97;
+                    p.vy += 0.025;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        sparkles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            /* -----------------------------------------
+               4. LIVE COUNTDOWN TO 2027
+            ------------------------------------------ */
+            const targetDate = new Date('January 1, 2027 00:00:00').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-minutes');
+            const secsEl = document.getElementById('cd-seconds');
+            const countdownWrapper = document.getElementById('countdown-wrapper');
+            const celebrationBanner = document.getElementById('celebration-banner');
+            let celebrated = false;
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    countdownWrapper.classList.add('hidden');
+                    celebrationBanner.classList.remove('hidden');
+                    if (!celebrated) {
+                        celebrated = true;
+                        burstSparkles(width * 0.5, height * 0.32, 45);
+                        setTimeout(() => burstSparkles(width * 0.25, height * 0.28, 30), 350);
+                        setTimeout(() => burstSparkles(width * 0.75, height * 0.28, 30), 650);
+                    }
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minsEl.textContent = String(minutes).padStart(2, '0');
+                secsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* -----------------------------------------
+               5. FLIP CARDS INTERACTION
+            ------------------------------------------ */
+            document.querySelectorAll('.flip-scene').forEach((card) => {
+                const toggleFlip = () => {
+                    card.classList.toggle('is-flipped');
+                    if (audioEnabled) {
+                        playChime(659.25, 0.018, 1.2);
+                    }
+                };
+                card.addEventListener('click', toggleFlip);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleFlip();
+                    }
+                });
+            });
+
+            /* -----------------------------------------
+               6. 2027 WISH JAR: PROMISE COUPONS & USER WISHES
+            ------------------------------------------ */
+            const coupons = [
+                { id: 'c1', label: 'Promise 01', text: 'Unlimited late-night talks whenever you need me' },
+                { id: 'c2', label: 'Promise 02', text: 'One completely stress-free coffee date, on me' },
+                { id: 'c3', label: 'Promise 03', text: 'Always on your team, on good days and hard ones' },
+                { id: 'c4', label: 'Promise 04', text: 'Counting down to our Nikkah together, InshaAllah' }
+            ];
+
+            const COUPON_KEY = 'kirooo_2027_coupons';
+            const WISH_KEY = 'kirooo_2027_wishes';
+
+            let revealedCoupons = {};
+            try {
+                revealedCoupons = JSON.parse(localStorage.getItem(COUPON_KEY)) || {};
+            } catch (e) {
+                revealedCoupons = {};
+            }
+
+            const couponGrid = document.getElementById('coupon-grid');
+
+            function renderCoupons() {
+                couponGrid.innerHTML = '';
+                coupons.forEach((c) => {
+                    const isOpen = Boolean(revealedCoupons[c.id]);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `rounded-2xl p-5 text-left transition cursor-pointer border ${
+                        isOpen
+                            ? 'keepsake-paper border-gold/50'
+                            : 'editorial-card hover:border-gold/40'
+                    }`;
+                    btn.innerHTML = isOpen
+                        ? `<span class="block text-[10px] uppercase tracking-[0.24em] text-[#8A6A6E] mb-1.5">${c.label} · Kept for you</span>
+                           <span class="font-editorial text-xl text-[#2F1E23] leading-snug block">${c.text}</span>`
+                        : `<span class="block text-[10px] uppercase tracking-[0.24em] text-gold/80 mb-1.5">${c.label}</span>
+                           <span class="font-serif italic text-lg text-champagne/90 block">Tap to open this promise</span>`;
+                    btn.addEventListener('click', () => {
+                        if (!revealedCoupons[c.id]) {
+                            revealedCoupons[c.id] = true;
+                            try { localStorage.setItem(COUPON_KEY, JSON.stringify(revealedCoupons)); } catch (e) {}
+                            renderCoupons();
+                            burstSparkles(width * 0.5, height * 0.5, 16);
+                            showToast('Promise revealed.');
+                        }
+                    });
+                    couponGrid.appendChild(btn);
+                });
+            }
+            renderCoupons();
+
+            // User Wishes List
+            const wishForm = document.getElementById('wish-form');
+            const wishInput = document.getElementById('wish-input');
+            const wishList = document.getElementById('wish-list');
+            const wishEmpty = document.getElementById('wish-empty');
+
+            let wishes = [];
+            try {
+                const saved = localStorage.getItem(WISH_KEY);
+                wishes = saved ? JSON.parse(saved) : [
+                    { id: 1, text: 'A peaceful, healthy 2027 for both of our families' },
+                    { id: 2, text: 'Our wedding day arriving sooner than we think, InshaAllah' }
+                ];
+            } catch (e) {
+                wishes = [];
+            }
+
+            function saveWishes() {
+                try { localStorage.setItem(WISH_KEY, JSON.stringify(wishes)); } catch (e) {}
+            }
+
+            function renderWishes() {
+                wishList.innerHTML = '';
+                if (wishes.length === 0) {
+                    wishEmpty.classList.remove('hidden');
+                    return;
+                }
+                wishEmpty.classList.add('hidden');
+
+                wishes.forEach((w) => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-center justify-between gap-3 rounded-xl bg-black/25 border border-champagne/10 px-4 py-3 text-sm text-champagne/90';
+
+                    const span = document.createElement('span');
+                    span.className = 'font-editorial text-lg leading-snug';
+                    span.textContent = w.text;
+
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'text-xs text-champagne/40 hover:text-blush transition cursor-pointer shrink-0';
+                    del.textContent = 'Remove';
+                    del.addEventListener('click', () => {
+                        wishes = wishes.filter(item => item.id !== w.id);
+                        saveWishes();
+                        renderWishes();
+                    });
+
+                    li.appendChild(span);
+                    li.appendChild(del);
+                    wishList.appendChild(li);
+                });
+            }
+
+            wishForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = wishInput.value.trim();
+                if (!val) return;
+                wishes.unshift({ id: Date.now(), text: val });
+                wishInput.value = '';
+                saveWishes();
+                renderWishes();
+                showToast('Added to our 2027 wish jar.');
+            });
+
+            renderWishes();
+
+            /* -----------------------------------------
+               7. PLAYFUL "YES, INSHAALLAH" QUESTION
+            ------------------------------------------ */
+            const yesBtn = document.getElementById('yes-btn');
+            const maybeBtn = document.getElementById('maybe-btn');
+            const questionAnswer = document.getElementById('question-answer');
+            let maybeDodges = 0;
+
+            yesBtn.addEventListener('click', () => {
+                questionAnswer.classList.remove('hidden');
+                maybeBtn.classList.add('hidden');
+                burstSparkles(width * 0.5, height * 0.5, 42);
+                showToast('100% Yes, InshaAllah.');
+            });
+
+            function dodgeMaybe() {
+                maybeDodges++;
+                const x = (Math.random() - 0.5) * 140;
+                const y = (Math.random() - 0.5) * 44;
+                maybeBtn.style.transform = `translate(${x}px, ${y}px)`;
+                if (maybeDodges >= 3) {
+                    maybeBtn.textContent = 'Okay, Yes!';
+                    maybeBtn.onclick = () => yesBtn.click();
+                }
+            }
+
+            maybeBtn.addEventListener('mouseenter', dodgeMaybe);
+            maybeBtn.addEventListener('click', dodgeMaybe);
+
+            // Start sky animation after window load
+            window.addEventListener('load', () => {
+                requestAnimationFrame(animate);
+            });
+        })();
+    </script>
+</body>
+</html>
